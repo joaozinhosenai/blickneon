@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pedido Confirmado — BLICK</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header"><div class="logo">BLICK</div></header>
+
+  <div class="container" style="padding:26px">
+    <div class="pedido-box">
+      <h2 style="color:var(--neon)">Pedido Confirmado</h2>
+      <div id="order-details"></div>
+      <a href="index.html" class="btn-comprar" style="display:inline-block;margin-top:12px">Voltar à loja</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    (function(){
+      const last = localStorage.getItem('lastOrderId');
+      const pedidos = JSON.parse(localStorage.getItem('pedidos')||'[]');
+      const p = pedidos.find(x=>x.id===last) || pedidos[pedidos.length-1];
+      const box = document.getElementById('order-details');
+      if(!p){ box.innerHTML = '<p>Pedido não encontrado.</p>'; return; }
+      let html = `<p><strong>ID:</strong> ${p.id}</p><p><strong>Total:</strong> R$ ${p.total.toFixed(2).replace('.',',')}</p><h4>Itens:</h4>`;
+      p.itens.forEach(i=> html += `<div style="margin-bottom:8px">${i.quantidade}x ${i.nome} — R$ ${(i.preco * i.quantidade).toFixed(2).replace('.',',')}</div>`);
+      box.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>

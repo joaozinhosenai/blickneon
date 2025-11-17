@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard — BLICK</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header"><div class="logo">BLICK — ADMIN</div><nav class="main-nav"><a href="index.html">LOJA</a></nav></header>
+
+  <div class="dashboard container">
+    <h2 style="color:var(--neon)">Dashboard de Vendas</h2>
+
+    <div class="card-stats">
+      <div class="card-stat"><h4>Total Vendas</h4><div id="stat-count" style="font-size:22px;color:var(--neon)"></div></div>
+      <div class="card-stat"><h4>Faturamento</h4><div id="stat-total" style="font-size:22px;color:var(--neon)"></div></div>
+      <div class="card-stat"><h4>Ticket Médio</h4><div id="stat-ticket" style="font-size:22px;color:var(--neon)"></div></div>
+    </div>
+
+    <div class="canvas-wrap"><h4 style="color:var(--muted)">Vendas por dia (últimos 7 dias)</h4><canvas id="salesChart" width="900" height="280" style="width:100%"></canvas></div>
+
+    <div class="canvas-wrap" style="margin-top:18px"><h4 style="color:var(--muted)">Produtos mais vendidos</h4><div id="top-products"></div></div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    (function(){
+      const pedidos = JSON.parse(localStorage.getItem('pedidos')||'[]');
+      const totalVendas = pedidos.length;
+      const faturamento = pedidos.reduce((s,p)=> s + (Number(p.total)||0),0);
+      const ticket = totalVendas ? (faturamento/totalVendas) : 0;
+      document.getElementById('stat-count').textContent = totalVendas;
+      document.getElementById('stat-total').textContent = 'R$ ' + faturamento.toFixed(2).replace('.',',');
+      document.getElementById('stat-ticket').textContent = 'R$ ' + ticket.toFixed(2).replace('.',',');
+      // prepare last 7 days
+      const days = Array.from({length:7}).map((_,i)=>{
+        const d = new Date(); d.setDate(d.getDate() - (6-i)); const key = d.toISOString().slice(0,10);
+        return {key, label: key.slice(5), total:0};
+      });
+      pedidos.forEach(p=>{
+        const dia = (p.criadoEm||p.criado||new Date().toISOString()).slice(0,10);
+        const idx = days.findIndex(d=>d.key===dia);
+        if(idx>-1) days[idx].total += Number(p.total||0);
+      });
+      // draw chart
+      const canvas = document.getElementById('salesChart'); const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height; ctx.clearRect(0,0,w,h); ctx.fillStyle='#070708'; ctx.fillRect(0,0,w,h);
+      const max = Math.max(...days.map(d=>d.total),1); const gap = 14; const barW = (w - (days.length+1)*gap) / days.length;
+      days.forEach((d,i)=>{
+        const barH = (d.total / max) * (h - 60);
+        const x = gap + i*(barW+gap); const y = h - barH - 30;
+        const grad = ctx.createLinearGradient(x,y,x,y+barH); grad.addColorStop(0,'#ff4d66'); grad.addColorStop(1,'#ff0033');
+        ctx.fillStyle = grad; ctx.fillRect(x,y,barW,barH);
+        ctx.fillStyle = '#bbb'; ctx.font = '12px sans-serif'; ctx.fillText(d.label, x+4, h-10);
+        ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText('R$ '+d.total.toFixed(0), x+4, y-8);
+      });
+      // top products
+      const productMap = {};
+      pedidos.forEach(p=> (p.itens||[]).forEach(it=> productMap[it.nome] = (productMap[it.nome]||0) + Number(it.quantidade||1)));
+      const top = Object.keys(productMap).map(k=>({nome:k,q:productMap[k]})).sort((a,b)=>b.q-a.q);
+      const topEl = document.getElementById('top-products');
+      if(top.length===0) topEl.innerHTML = '<p style="color:#bbb">Sem vendas ainda.</p>';
+      else topEl.innerHTML = top.slice(0,6).map(t=>`<div style="padding:8px;border-bottom:1px solid rgba(255,0,51,0.04)"><strong>${t.nome}</strong> — ${t.q} vendidos</div>`).join('');
+    })();
+  </script>
+</body>
+</html>

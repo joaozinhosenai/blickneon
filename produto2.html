@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MOLETOM BRUTO — BLICK</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="logo">BLICK</div>
+    <div class="user-actions"><a href="carrinho.html" id="cart-header">CARRINHO (0)</a></div>
+  </header>
+
+  <div class="container produto-detalhe">
+    <img src="hoddie.webp" alt="Moletom Bruto" class="produto-imagem">
+    <div class="produto-info">
+      <h1>MOLETOM BRUTO</h1>
+      <p class="preco-atual">R$ 389,00</p>
+      <p class="descricao">Moletom pesado, interior flanelado, modelagem oversized.</p>
+
+      <div class="opcoes">
+        <label>Tamanho</label>
+        <div class="tamanhos">
+          <button class="tamanho-btn ativo">P</button>
+          <button class="tamanho-btn">M</button>
+          <button class="tamanho-btn">G</button>
+          <button class="tamanho-btn">GG</button>
+        </div>
+      </div>
+
+      <div class="opcoes" style="margin-top:10px">
+        <label>Cor</label>
+        <div class="cores">
+          <span class="cor-bolinha vermelho cor-ativa"></span>
+          <span class="cor-bolinha azul"></span>
+          <span class="cor-bolinha roxo"></span>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <label>Quantidade</label>
+        <input id="qtd2" type="number" value="1" min="1" class="qtd-input">
+      </div>
+
+      <button class="btn-comprar" id="btn-add-2">ADICIONAR AO CARRINHO</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="carrinho.js"></script>
+  <script>
+    // tamanho toggle
+    document.querySelectorAll('.tamanho-btn').forEach(btn=>{
+      btn.addEventListener('click', () => {
+        document.querySelector('.tamanho-btn.ativo')?.classList.remove('ativo');
+        btn.classList.add('ativo');
+      });
+    });
+    // cor toggle
+    document.querySelectorAll('.cor-bolinha').forEach(c=>{
+      c.addEventListener('click', () => {
+        document.querySelector('.cor-ativa')?.classList.remove('cor-ativa');
+        c.classList.add('cor-ativa');
+      });
+    });
+
+    document.getElementById('btn-add-2').addEventListener('click', ()=>{
+      const nome = document.querySelector('h1').textContent.trim();
+      const imagem = document.querySelector('.produto-imagem').src;
+      const tamanho = document.querySelector('.tamanho-btn.ativo')?.textContent || 'Único';
+      const cor = document.querySelector('.cor-ativa')?.classList[0] || 'Padrão';
+      const quantidade = Number(document.getElementById('qtd2').value) || 1;
+      const preco = 389.00;
+      addToCart({ nome, imagem, tamanho, cor, preco, quantidade });
+      alert('Adicionado ao carrinho!');
+    });
+  </script>
+</body>
+</html>

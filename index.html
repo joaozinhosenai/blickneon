@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BLICK — Underground Apparel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="logo">BLICK</div>
+    <nav class="main-nav">
+      <a href="index.html">LOJA</a>
+      <a href="dashboard.html">DASHBOARD</a>
+    </nav>
+    <div class="user-actions">
+      <a href="carrinho.html" id="cart-header">CARRINHO (0)</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <div class="left">
+        <h1>COLEÇÃO DARK NEON</h1>
+        <p style="color:var(--muted)">Streetwear com vibração cyberpunk — edições limitadas.</p>
+        <button class="btn" onclick="location.href='#produtos'">VER COLEÇÃO</button>
+      </div>
+      <div class="right">
+        <img src="carrosel.jpg" alt="hero" style="width:360px;border-radius:12px;">
+      </div>
+    </section>
+
+    <section id="produtos" class="grid">
+      <a class="card" href="produto.html">
+        <img src="mac.webp" alt="Camiseta Vazia">
+        <div class="name">CAMISETA VAZIA</div>
+        <div class="price">R$ 159,00</div>
+        <div class="badge">NEW</div>
+      </a>
+
+      <a class="card" href="produto2.html">
+        <img src="hoddie.webp" alt="Moletom Bruto">
+        <div class="name">MOLETOM BRUTO</div>
+        <div class="price">R$ 389,00</div>
+      </a>
+
+      <a class="card" href="produto3.html">
+        <img src="skepta.avif" alt="Calça Fantasma">
+        <div class="name">CALÇA FANTASMA</div>
+        <div class="price">R$ 420,00</div>
+      </a>
+    </section>
+  </div>
+
+  <footer class="dark-footer">
+    <p>&copy; 2025 BLICK. TODOS OS DIREITOS RESERVADOS.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="carrinho.js"></script>
+</body>
+</html>

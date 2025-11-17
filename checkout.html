@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout — BLICK</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header"><div class="logo">BLICK</div></header>
+
+  <div class="container">
+    <h2 style="color:var(--neon)">Finalizar Compra</h2>
+
+    <div class="checkout-grid">
+      <aside class="summary-card">
+        <h3>Resumo do pedido</h3>
+        <div id="order-items"></div>
+        <div style="margin-top:10px"><strong id="order-total">TOTAL: R$ 0,00</strong></div>
+      </aside>
+
+      <section class="form-card">
+        <h3>Dados do cliente</h3>
+        <form id="checkout-form">
+          <div class="form-row"><label>Nome</label><input id="nome" required></div>
+          <div class="form-row"><label>CPF</label><input id="cpf" required></div>
+          <div class="form-row"><label>CEP</label><input id="cep" required></div>
+          <div class="form-row"><label>Endereço</label><input id="rua" required></div>
+          <div class="form-row"><label>Método</label>
+            <select id="metodo"><option value="pix">PIX</option><option value="boleto">Boleto</option><option value="cartao">Cartão</option></select></div>
+          <div class="form-row"><button class="btn-comprar" type="submit">CONFIRMAR PEDIDO</button></div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="carrinho.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carrinho — BLICK</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="logo">BLICK</div>
+    <div class="user-actions"><a href="index.html">LOJA</a><a href="checkout.html" style="margin-left:14px">FINALIZAR</a></div>
+  </header>
+
+  <div class="container carrinho-container">
+    <h2 style="color:var(--neon)">SEU CARRINHO</h2>
+
+    <div id="carrinho-itens"></div>
+
+    <div class="totals">
+      <div class="total-amount" id="display-total">TOTAL: R$ 0,00</div>
+      <div style="margin-top:10px">
+        <a href="checkout.html"><button class="btn-comprar">IR PARA O CHECKOUT</button></a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="carrinho.js"></script>
+  <script>
+    // update display-total from cart totals (render happens in carrinho.js)
+    (function updateDisplay(){
+      const totals = window.getCartTotals ? window.getCartTotals() : { total: 0 };
+      const el = document.getElementById('display-total'); if(el) el.textContent = 'TOTAL: R$ ' + (totals.total || 0).toFixed(2).replace('.',',');
+      // re-run when cart page rendered by carrinho.js (carrinho.js calls renderCart)
+      // Listen for storage changes (useful if another tab updates)
+      window.addEventListener('storage', ()=> {
+        const t = window.getCartTotals ? window.getCartTotals() : { total: 0 };
+        el.textContent = 'TOTAL: R$ ' + (t.total || 0).toFixed(2).replace('.',',');
+      });
+    })();
+  </script>
+</body>
+</html>
